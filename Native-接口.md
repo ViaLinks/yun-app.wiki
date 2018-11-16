@@ -1,3 +1,4 @@
+# 概述
 Native 向 JS 全局对象中注入 `NativeAPI` 对象, 来达到向 JS 暴露接口. 因此, JS 可以通过全局对象 `NativeAPI` 中的类和方法, 间接调用 Native 功能. 例如:
 
 ```js
@@ -7,4 +8,91 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 
 以下为目前接口的实现规划和情况:
 
-- []
+# API
+
+### File
+* read(path: String, encoding: [’utf-8‘ | ’binary‘]) -> Promise<[String | ArrayBuffer]>
+  - 参数
+    - path: 文件路径, 全路径或者相对路径
+    - encoding: 会影响返回值. 见 *返回值*
+  - 返回值
+    一次性返回文件的全部内容
+    - 当 `encoding === ’utf-8‘` 时, 返回 Promise<String> utf-8 编码
+    - 当 `encoding === ‘binary` 时, 返回 Promise<ArrayBuffer> 二进制格式
+  
+  从文件中读取内容. 支持读取 *utf-8* 以及 *二进制* 编码的文件.
+
+* write(path: String, data: [String | ArrayBuffer], append: bool = false) -> Promise<bool>
+  - 参数
+    - path: 文件路径, 全路径或者相对路径
+    - data: 待写入的数据. 目前支持写入 *utf-8 编码的 String* 或者 *二进制数据*
+    - append: 默认 false. 当 `append === true` 时, 为追加模式, 否则为覆盖模式
+  - 返回值
+    成功成功返回 true, 否则为 false
+  
+  向文件写入内容. 
+
+  此外, `write` 会创建参数 `path` 所需要的所有目录, 然后尝试写入操作.
+
+* ls(path: String, recur: bool = true) -> Promise<Array<String>>
+  - 参数
+    - path: 目录全路径或相对路径
+    - recur: 是否递归遍历
+  - 返回值
+    成功返回该目录下的所有文件及文件夹. 算法采用广度遍历, 但你不应该依赖文件系统的排序. 失败的情况, 则返回空数组(`[]`)
+
+  枚举目录. 
+
+  如果 `path` 是一个不存在的路径或是一个文件而非目录, 以及权限不足等问题, 都将导致函数失败.
+
+* mkdir(path: String) -> Promise<bool>
+  - 参数
+    - path: 目录全路径或相对路径
+  - 返回值
+    - 成功返回 `true`, 失败返回 `false`
+
+  创建文件夹(递归).
+
+* rm(path: String) -> Promise<bool>
+  - 参数
+    - path: 目录全路径或相对路径
+  - 返回值
+    - 成功返回 `true`, 失败返回 `false`
+
+  删除文件或文件夹(递归).
+
+  之所以没有设计 `rm -rf` 这样的选项, 是因为我们认为 *你想删什么就该删除什么. 企图用一个选项来 ”保护“ 自己无异于掩耳盗铃*.
+
+* status(path: String) -> Promise<{
+  isDirectory: bool,
+  size: Number,
+  permission: [File.READ, File.WRITE, File.EXECUTE]
+ }>
+  - 参数
+    - path: 目录全路径或相对路径
+  - 返回值
+    - 当 `path` 为一个文件时, 返回对象包含:
+      - isDirectory: false. 表明不是目录
+      - size: 文件大小, 单位 byte
+      - permission: 文件权限. 为 `File.READ`, `File.WRITE`, `File.EXECUTE` 三个常量的组合
+    - 当 `path` 为目录时, 返回对象不包含 `size`
+
+  获取文件/文件夹属性.
+
+* READ
+
+  代表目标可读.
+
+  常量(4). 
+
+* WRITE
+
+  代表目标可写.
+
+  常量(2). 
+
+* EXECUTE
+
+  代表目标可执行
+
+  常量(1). 
