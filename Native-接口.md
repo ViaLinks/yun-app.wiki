@@ -11,14 +11,14 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 # API
 
 ### File
-* read(path: String, encoding: [’utf-8‘ | ’binary‘]) -> Promise<[String | ArrayBuffer]>
+* read(path: String, encoding: [‘utf-8’ | ‘binary’]) -> Promise<[String | ArrayBuffer]>
   - 参数
     - path: 文件路径, 全路径或者相对路径
     - encoding: 会影响返回值. 见 *返回值*
   - 返回值
     一次性返回文件的全部内容
-    - 当 `encoding === ’utf-8‘` 时, 返回 Promise<String> utf-8 编码
-    - 当 `encoding === ‘binary` 时, 返回 Promise<ArrayBuffer> 二进制格式
+    - 当 `encoding === ‘utf-8’` 时, 返回 Promise<String> utf-8 编码
+    - 当 `encoding === ‘binary’` 时, 返回 Promise<ArrayBuffer> 二进制格式
   
   从文件中读取内容. 支持读取 *utf-8* 以及 *二进制* 编码的文件.
 
