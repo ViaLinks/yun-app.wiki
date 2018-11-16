@@ -73,7 +73,7 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
   - 返回值
     - 当 `path` 为一个文件时, 返回对象包含:
       - isDirectory: false. 表明不是目录
-      - size: 文件大小, 单位 byte
+      - size: 正整数文件大小, 单位 byte
       - permission: 文件权限. 为 `File.READ`, `File.WRITE`, `File.EXECUTE` 三个常量的组合
     - 当 `path` 为目录时, 返回对象不包含 `size`
 
