@@ -11,6 +11,9 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 # API
 
 ### File
+
+文件 API 提供对本地文件以及文件夹的读写能力. 
+
 * read(path: String, encoding: [‘utf-8’ | ‘binary’]) -> Promise<[String | ArrayBuffer]>
   - 参数
     - path: 文件路径, 全路径或者相对路径
@@ -98,6 +101,47 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
   常量(1). 
 
 ### Network
+
+网络 API 目前提供 http(s) GET/POST 协议. 
+
+* get(url: String, query: [Object | String]) -> Promise<{
+  code: Number,
+  headers: Map,
+  body: Object,
+}>
+  - 参数
+    - url: http(s) 网址
+    - query: 参数会被自动 URL Encode. 如果是 Object, 无法保证每个参数的顺序
+  - 返回值
+    - code: 标准 http status code: https://en.wikipedia.org/wiki/List_of_HTTP_status_codes
+    - headers: 响应头集合
+    - body: 响应体. 根据响应头中 `Content-Type` 的不同, `body` 也可能为不同格式. 目前支持如下:
+      - `Content-Type === 'text/plain'`: `body` 是 String
+      - `Content-Type === 'application/json'`: `body` 是个 JSON 对象
+      - 其他情况下, `body` 都是 ArrayBuffer
+
+  发起 GET 请求.
+
+  既可以在 `url` 中指定 Query String, 也可以在 `query` 中指定. 前者将会原封不动的发送 Query String, 而后者会被 URL Encode. 
+
+  既可以用于请求 API 接口, 也可以用于下载文件.
+
+* post(url: String, body) -> Promise<{
+  code: Number,
+  headers: Map,
+  body: Object,
+}>
+  - 参数
+    - url: http(s) 网址
+  - 返回值
+    - code: 标准 http status code: https://en.wikipedia.org/wiki/List_of_HTTP_status_codes
+    - headers: 响应头集合
+    - body: 响应体. 根据响应头中 `Content-Type` 的不同, `body` 也可能为不同格式. 目前支持如下:
+      - `Content-Type === 'text/plain'`: `body` 是 String
+      - `Content-Type === 'application/json'`: `body` 是个 JSON 对象
+      - 其他情况下, `body` 都是 ArrayBuffer
+
+  发起 POST 请求.
 
 ### UI
 
