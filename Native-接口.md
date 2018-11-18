@@ -104,14 +104,15 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 
 网络 API 目前提供 http(s) GET/POST 协议. 
 
-* get(url: String, query: [Object | String]) -> Promise<{
+* get(url: String, query: [Object | String], headers: Object) -> Promise<{
   code: Number,
-  headers: Map,
+  headers: Object,
   body: Object,
 }>
   - 参数
     - url: http(s) 网址
     - query: 参数会被自动 URL Encode. 如果是 Object, 无法保证每个参数的顺序
+    - headers: 请求头集合
   - 返回值
     - code: 标准 http status code: https://en.wikipedia.org/wiki/List_of_HTTP_status_codes
     - headers: 响应头集合
@@ -123,18 +124,19 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
   发起 GET 请求.
 
   既可以在 `url` 中指定 Query String, 也可以在 `query` 中指定. 前者将会原封不动的发送 Query String, 而后者会被 URL Encode.
- 我们会在 `url` 后面拼接 `query` 的参数, 因此如果 `url` 和 `query` 都包含 Query String 也是没有问题的. 但是包含重复的参数, 会导致在 Query String 中也会重复. 
+ 我们会在 `url` 后面拼接 `query` 的参数, 因此同时在 `url` 和 `query` 都包含 Query String 也是没有问题的. 但是包含重复的参数, 会导致在 Query String 中也会重复. 
 
   既可以用于请求 API 接口, 也可以用于下载文件.
 
-* post(url: String, body: Object) -> Promise<{
+* post(url: String, body: Object, headers: Object) -> Promise<{
   code: Number,
-  headers: Map,
+  headers: Object,
   body: Object,
 }>
   - 参数
     - url: http(s) 网址
     - body: 请求参数. 会被 `JSON.stringify`
+    - headers: 请求头集合
   - 返回值
     - code: 标准 http status code: https://en.wikipedia.org/wiki/List_of_HTTP_status_codes
     - headers: 响应头集合
