@@ -149,6 +149,27 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 
 ### UI
 
+UI 部分包含了与图形界面相关的 Native 类和方法. 
+
+##### Toast
+
+* show(text: String, duration: [`Toast.LENGTH_SHORT` | `Toast.LENGTH_LONG`]) -> Promise<Number>
+  - 参数
+    - text: 要显示的文字
+    - duration: 显示时长
+  - 返回值
+    代表该 Toast 的 id, 可以用于后续 `Toast.cancel` 来让提示文字立即消失
+
+  Toast 弹窗
+
+* cancel(id: Number) -> Promise<null>
+  - 参数
+    - id: `Toast.show` 返回的 id
+  - 返回值
+    null
+
+  如果 Toast 已经弹出并结束, 调用该函数不执行任何操作. 如果调用该函数时 Toast 正在展示, 则会立即隐藏该 Toast 窗口. 如果调用该函数时 Toast 还未展示, 则 Toast 会被从等待队列中移除, 因此未来也不会被弹出.
+
 ### Media
 ##### Audio
 ##### Record
