@@ -68,7 +68,7 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 
 * status(path: String) -> Promise<{
   isDirectory: bool,
-  size: Number,
+  size: Integer,
   permission: [File.READ, File.WRITE, File.EXECUTE]
  }>
   - 参数
@@ -105,7 +105,7 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 网络 API 目前提供 http(s) GET/POST 协议. 
 
 * get(url: String, query: [Object | String], headers: Object) -> Promise<{
-  code: Number,
+  code: Integer,
   headers: Object,
   body: Object,
 }>
@@ -129,7 +129,7 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
   既可以用于请求 API 接口, 也可以用于下载文件.
 
 * post(url: String, body: Object, headers: Object) -> Promise<{
-  code: Number,
+  code: Integer,
   headers: Object,
   body: Object,
 }>
@@ -153,7 +153,7 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
 
 ##### Toast
 
-* show(text: String, duration: [`Toast.LENGTH_SHORT` | `Toast.LENGTH_LONG`]) -> Promise<Number>
+* show(text: String, duration: [`Toast.LENGTH_SHORT` | `Toast.LENGTH_LONG`]) -> Promise<Integer>
   - 参数
     - text: 要显示的文字
     - duration: 显示时长
@@ -162,7 +162,7 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
 
   Toast 弹窗
 
-* cancel(id: Number) -> Promise<null>
+* cancel(id: Integer) -> Promise<null>
   - 参数
     - id: `Toast.show` 返回的 id
   - 返回值
@@ -171,10 +171,81 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
   如果 Toast 已经弹出并结束, 调用该函数不执行任何操作. 如果调用该函数时 Toast 正在展示, 则会立即隐藏该 Toast 窗口. 如果调用该函数时 Toast 还未展示, 则 Toast 会被从等待队列中移除, 因此未来也不会被弹出.
 
 ### Media
-##### Audio
+##### class Audio
+
+* constructor(src: Url)
+  - 参数
+    - src: 带播放的资源. 支持 http(s), file 协议
+
+* play() -> Promise<null>
+  - 参数
+  - 返回值
+    null
+
+* stop() -> Promise<null>
+  - 参数
+  - 返回值
+    null
+
+  `stop` 类似于传统意义上的 *pause(仅仅会暂停播放)* 功能, 并不会重置播放位置. 如果需要重置播放位置, 使用 `seek`.
+
+* seek(position: Integer) -> Promise<null>
+  - 参数
+    - position: 毫秒为单位的位置. 如果超过当前音频的有效区间, 则取最近的有效位置
+  - 返回值
+    null
+
+  `seek` 是立即生效的, 因此即可以在停止状态下调整位置, 也可以在播放状态下调用 `seek` 来调整当前的位置.
+
+* getStatus() -> Promise<{
+  status: ['playing', 'stopped', 'buffering']
+  position: Integer,
+  duration: Integer,
+}>
+  - 参数
+  - 返回值
+    - status: 表明当前所处的状态. 其中 'buffering' 也是暂停的一种状态, 表示正在缓冲
+    - position: 调用时刻播放的位置, 单位: ms
+    - duration: 音频总长度, 单位: ms. 对于流媒体该值可能并不准确
+
+* onStart = (position: Integer) -> null
+  - 参数
+    - position: 当前启动播放的位置, 单位: ms
+  
+  每次播放状态由 *停止* 切换至 *进行中* 时回调. 如果当前正处于 *进行中* 时, 再次调用 `start` 则不会触发回调.
+
+* onStop = (position: Integer) -> null
+  - 参数
+    - position: 当前停止播放的位置, 单位: ms
+  
+  每次播放状态由 *进行中* 切换至 *停止* 时回调. 如果当前正处于 *停止* 时, 再次调用 `stop` 则不会触发回调.
+
+* onUpdate = (position: Integer) -> null
+  - 参数
+    - position: 当前播放的位置, 单位: ms
+  
+  播放过程中会被频繁回调. 
+
+* onSeek = (prevPosition: Integer, newPosition: Integer) -> null
+  - 参数
+    - prevPosition: 调整前的位置, 单位: ms
+    - newPosition: 调整后的位置, 单位: ms
+
 ##### Record
 ##### Video
 
 ### Location
 
 ### Share
+
+# 附录
+
+### 类型含义
+
+| 类型 | 含义 |
+| 
+* Integer: 整数. 范围是 -9007199254740991(`Number.MIN_SAFE_INTEGER`) ~ 9007199254740991(`Number.MAX_SAFE_INTEGER`)
+* Number: 数字, 有可能是整数, 有可能是小数. 范围是 -1.79E+308 ~ 1.79E+308(`Number.MAX_VALUE`)
+* String: 代表常规字符串
+* Url: 特定协议格式的字符串, 例如 'https://github.com/ViaLinks/yun-app' 以及文件协议 'file:///usr/bin/xxx' 等
+* Object: JS 对象, 通常用于与 Native 传输数据或作为参数的集合
