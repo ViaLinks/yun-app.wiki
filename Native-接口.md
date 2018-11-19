@@ -182,12 +182,12 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
   - 返回值
     null
 
-* stop() -> Promise<null>
+* pause() -> Promise<null>
   - 参数
   - 返回值
     null
 
-  `stop` 类似于传统意义上的 *pause(仅仅会暂停播放)* 功能, 并不会重置播放位置. 如果需要重置播放位置, 使用 `seek`.
+  `pause` 并不会重置播放位置. 如果需要重置播放位置, 使用 `seek`.
 
 * seek(position: Integer) -> Promise<null>
   - 参数
@@ -198,7 +198,7 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
   `seek` 是立即生效的, 因此即可以在停止状态下调整位置, 也可以在播放状态下调用 `seek` 来调整当前的位置.
 
 * getStatus() -> Promise<{
-  status: ['playing', 'stopped', 'buffering']
+  status: ['playing', 'paused', 'buffering']
   position: Integer,
   duration: Integer,
 }>
@@ -208,36 +208,124 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
     - position: 调用时刻播放的位置, 单位: ms
     - duration: 音频总长度, 单位: ms. 对于流媒体该值可能并不准确
 
-* onStart = (position: Integer) -> null
+* onPlay = (position: Integer)
   - 参数
     - position: 当前启动播放的位置, 单位: ms
   
-  每次播放状态由 *停止* 切换至 *进行中* 时回调. 如果当前正处于 *进行中* 时, 再次调用 `start` 则不会触发回调.
+  每次播放状态由 *停止* 切换至 *进行中* 时回调. 如果当前正处于 *进行中* 时, 再次调用 `play` 则不会触发回调.
 
-* onStop = (position: Integer) -> null
+* onPause = (position: Integer)
   - 参数
     - position: 当前停止播放的位置, 单位: ms
   
-  每次播放状态由 *进行中* 切换至 *停止* 时回调. 如果当前正处于 *停止* 时, 再次调用 `stop` 则不会触发回调.
+  每次播放状态由 *进行中* 切换至 *停止* 时回调. 如果当前正处于 *停止* 时, 再次调用 `pause` 则不会触发回调.
 
-* onUpdate = (position: Integer) -> null
+* onUpdate = (position: Integer)
   - 参数
     - position: 当前播放的位置, 单位: ms
   
   播放过程中会被频繁回调. 
 
-* onSeek = (prevPosition: Integer, newPosition: Integer) -> null
+* onSeek = (prevPosition: Integer, newPosition: Integer)
   - 参数
     - prevPosition: 调整前的位置, 单位: ms
     - newPosition: 调整后的位置, 单位: ms
 
 ##### Record
+
+* start({
+  format: ['aac', 'mp3'],
+  sampleRate: [8000, 44100, 96000], 
+  sampleBit: [8, 16],
+  channel: [1, 2],
+}) -> Promise<bool>
+  - 参数
+    - format: 录音存储格式, 默认 'aac'
+    - sampleRate: 采样率, 默认 44100
+    - sampleBit: 采样位数, 默认 16
+    - channel: 声道数, 默认 2
+  - 返回值
+    是否成功启动录音. 在一些机型上, 如果已经有一个设备占用麦克风, 这时录音就会失败
+
+* stop() -> Promise<{
+  filePath: String
+}>
+  - 返回值
+    - filePath: 录音文件的路径
+
 ##### Video
+
+  暂不支持.
 
 ### Location
 
+* addListener(listener: Function<(desc: String, 
+                                  latitude: Number, 
+                                  longitude: Number,
+                                  accuracy: Number)>) -> Promise<null>
+  - 参数
+    - listener: 当定位改变时回调. 
+      - desc: 街区的文字描述
+      - latitude: 经度
+      - longitude: 纬度
+      - accuracy: 精确度
+
+  我们通过 [高德定位 SDK](https://lbs.amap.com/api) 提供 Location 能力.
+
+* removeListener(listener: Function) -> Promise<null>
+  - 参数
+    - listener: 传入 `addListener` 时注册的函数
+
+* getLocation() -> Promise<{
+  desc: String, 
+  latitude: Number, 
+  longitude: Number,
+  accuracy: Number
+}>
+  - 参数
+    - desc: 街区的文字描述
+    - latitude: 经度
+    - longitude: 纬度
+    - accuracy: 精确度
+
 ### Share
 
+##### WeChat
+
+* toFriend(
+  title: String, 
+  desc: String, 
+  link: Url, 
+  imgUrl: Url, 
+  type: ['music', 'video', 'link'],
+  dataUrl: Url, 
+  onSuccess: Function<()>,
+  onCancel: Function<()>
+) 
+  - 参数
+    - title: 分享标题
+    - desc: 分享描述
+    - link: 分享链接
+    - imgUrl: 分享图标
+    - type: 分享类型, 默认为 link
+    - dataUrl: 如果 `type` 是 'music' 或 'video', 则要提供数据链接, 默认为空
+    - onSuccess: 用户确认分享后执行的回调函数
+    - onCancel: 用户取消分享后执行的回调函数
+
+* toMoments(
+  title: String, 
+  link: Url, 
+  imgUrl: Url, 
+  onSuccess: Function<()>,
+  onCancel: Function<()>
+) 
+  - 参数
+    - title: 分享标题
+    - link: 分享链接
+    - imgUrl: 分享图标
+    - onSuccess: 用户确认分享后执行的回调函数
+    - onCancel: 用户取消分享后执行的回调函数
+  
 # 附录
 
 ### 类型含义
