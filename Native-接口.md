@@ -243,9 +243,9 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
 ### 类型含义
 
 | 类型 | 含义 |
-| 
-* Integer: 整数. 范围是 -9007199254740991(`Number.MIN_SAFE_INTEGER`) ~ 9007199254740991(`Number.MAX_SAFE_INTEGER`)
-* Number: 数字, 有可能是整数, 有可能是小数. 范围是 -1.79E+308 ~ 1.79E+308(`Number.MAX_VALUE`)
-* String: 代表常规字符串
-* Url: 特定协议格式的字符串, 例如 'https://github.com/ViaLinks/yun-app' 以及文件协议 'file:///usr/bin/xxx' 等
-* Object: JS 对象, 通常用于与 Native 传输数据或作为参数的集合
+| :-: | :- |
+| Integer | 整数. 范围是 -9007199254740991(`Number.MIN_SAFE_INTEGER`) ~ 9007199254740991(`Number.MAX_SAFE_INTEGER`) |
+| Number | 数字, 有可能是整数, 有可能是小数. 范围是 -1.79E+308 ~ 1.79E+308(`Number.MAX_VALUE`) |
+| String | 代表常规字符串 |
+| Url | 特定协议格式的字符串, 例如 'https://github.com/ViaLinks/yun-app' 以及文件协议 'file:///usr/bin/xxx' 等 |
+| Object | JS 对象, 通常用于与 Native 传输数据或作为参数的集合 |
