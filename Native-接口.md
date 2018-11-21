@@ -151,6 +151,15 @@ Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 
 UI 部分包含了与图形界面相关的 Native 类和方法. 
 
+##### Page
+
+* goto(name: String, params: Object) -> Promise<bool>
+  - 参数
+    - name: 页面的名字. 类似 ID, 不可重复
+    - params: 页面传递的参数
+  - 返回值
+    成功跳转返回 `true`, 否则返回 `false`
+
 ##### Toast
 
 * show(text: String, duration: [`Toast.LENGTH_SHORT` | `Toast.LENGTH_LONG`]) -> Promise<Integer>
