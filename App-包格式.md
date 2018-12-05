@@ -1,3 +1,5 @@
+App 包是一个 zip 文件. 包含以下文件:
+
 # Service
 * service.html
 * service.js
