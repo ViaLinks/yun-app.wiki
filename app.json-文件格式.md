@@ -1,7 +1,6 @@
 ```json
 {
-    '_comment':'
-    "id": "d41d8cd98f00b204e9800998ecf8427e", //必填项，包id, md5 值
+    '_comment':'"id": "d41d8cd98f00b204e9800998ecf8427e", //必填项，包id, md5 值
     "description": "API Test", //选填项，app描述
     "background": "#FFFFFF", //选填项，app背景色，默认值为：#FFFFFF
     "statusBarColor": "#FFFFFF", //选填项，app状态栏颜色，默认值为：#FFFFFF
