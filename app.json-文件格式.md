@@ -7,7 +7,7 @@
     "pages": [
         {
             "id": "必填项，注册页面的id，如：main", 
-            "path": "选填项,页面的具体文件名，默认值为：index.html",
+            "path": "选填项,页面的具体文件名，默认值为：view.html",
             "background": "选填项，page背景色，可为颜色值或图片地址，默认值为：#FFFFFF", 
             "statusBarColor": "选填项，page状态栏颜色，默认值为：#FFFFFF", 
         }
