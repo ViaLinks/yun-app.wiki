@@ -155,9 +155,10 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
 
 我们的页面采用 *多 Webview 容器架构*. 也就是说, 每个 Activity/ViewController 都有一个或多个 Webview, 每个 Webview 对应一个 Page. 这样做的好处首先是避免了每个 Page 渲染的开销, 另一个好处是我们可以自由的控制 Page 的叠放次序.
 
-* goto(name: String, params: Object) -> Promise<bool>
+* goto(name: String,replace: boolean ,params: Object) -> Promise<bool>
   - 参数
     - name: 页面的名字. 类似 ID, 不可重复
+    - replace: 是否替换当前页面
     - params: 页面传递的参数
   - 返回值
     成功跳转返回 `true`, 否则返回 `false`
