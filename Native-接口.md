@@ -5,6 +5,15 @@ Native 向 JS 全局对象中注入 `NativeApi` 对象, 来达到向 JS 暴露�
 const { Toast } = NativeApi
 Toast.show('Hello Yun App', Toast.LENGTH_SHORT)
 ```
+# 返回类型的格式
+```js
+{
+    "code":1,
+    "msg":"描述信息",
+    "data":{...}
+}
+```
+
 
 以下为目前接口的实现规划和情况:
 
