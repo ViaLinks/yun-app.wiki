@@ -177,7 +177,7 @@ UI 部分包含了与图形界面相关的 Native 类和方法.
 * show(text: String, duration: [`Toast.LENGTH_SHORT` | `Toast.LENGTH_LONG`]) -> Promise<Integer>
   - 参数
     - text: 要显示的文字
-    - duration: 显示时长
+    - duration: 显示时长，只能取两种值，0代表LENGTH_SHORT，1代表LENGTH_LONG
   - 返回值
     代表该 Toast 的 id, 可以用于后续 `Toast.cancel` 来让提示文字立即消失
 
